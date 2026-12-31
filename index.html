@@ -1,0 +1,5 @@
+<!doctype html><html><meta charset="utf-8"><title>AgentMesh</title><h1>AgentMesh</h1><p>Browser agent discovery prototype</p><textarea id="manifest" rows="12" cols="65"></textarea><br><button id="inspect">Inspect manifest</button><pre id="result"></pre><script>
+const sample={name:'Research helper',description:'Summarize a page',endpoint:'https://example.org/agent',capabilities:['summarize']};
+document.querySelector('#manifest').value=JSON.stringify(sample,null,2);
+document.querySelector('#inspect').onclick=()=>{const out=document.querySelector('#result');try{const m=JSON.parse(document.querySelector('#manifest').value);if(typeof m.name!=='string'||!m.name.trim()||!Array.isArray(m.capabilities)||!m.capabilities.every(x=>typeof x==='string'))throw Error('Name and string capabilities required');const u=new URL(m.endpoint);if(u.protocol!=='https:')throw Error('HTTPS endpoint required');out.textContent=JSON.stringify({valid:true,name:m.name,origin:u.origin,capabilities:m.capabilities,trust:'Unverified; validation is not authentication'},null,2)}catch(e){out.textContent='Invalid manifest: '+e.message}};
+</script></html>
