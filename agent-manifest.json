@@ -1,6 +1,21 @@
 {
-  "name": "agentmesh",
-  "front_man": "agentmesh_assistant",
-  "hocon": "agentmesh.network.json",
-  "allowed_peers": []
+  "brand": "AgentMesh",
+  "networks": [
+    {
+      "name": "agentmesh",
+      "front_man": "agentmesh_assistant",
+      "hocon": "./agentmesh.network.json",
+      "description": "Review agent manifests for capabilities and trust gaps."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  }
 }
