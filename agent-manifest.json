@@ -1,0 +1,6 @@
+{
+  "name": "agentmesh",
+  "front_man": "agentmesh_assistant",
+  "hocon": "agentmesh.network.json",
+  "allowed_peers": []
+}
